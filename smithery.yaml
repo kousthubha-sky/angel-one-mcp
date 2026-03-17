@@ -1,0 +1,37 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      ANGELONE_API_KEY:
+        type: string
+        title: Angel One API Key
+        description: Your SmartAPI key from https://smartapi.angelone.in/
+      ANGELONE_CLIENT_CODE:
+        type: string
+        title: Client Code
+        description: Your Angel One client code
+      ANGELONE_PASSWORD:
+        type: string
+        title: PIN
+        description: Your Angel One PIN
+      ANGELONE_TOTP_SECRET:
+        type: string
+        title: TOTP Secret
+        description: Your TOTP secret for auto-generating OTP
+    required:
+      - ANGELONE_API_KEY
+      - ANGELONE_CLIENT_CODE
+      - ANGELONE_PASSWORD
+      - ANGELONE_TOTP_SECRET
+  commandFunction:
+    |-
+    (config) => ({
+      command: "angel-one-mcp",
+      env: {
+        ANGELONE_API_KEY: config.ANGELONE_API_KEY,
+        ANGELONE_CLIENT_CODE: config.ANGELONE_CLIENT_CODE,
+        ANGELONE_PASSWORD: config.ANGELONE_PASSWORD,
+        ANGELONE_TOTP_SECRET: config.ANGELONE_TOTP_SECRET,
+      }
+    })

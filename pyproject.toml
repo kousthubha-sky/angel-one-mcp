@@ -1,0 +1,42 @@
+[project]
+name = "angel-one-mcp"
+version = "0.1.0"
+description = "MCP server for Angel One SmartAPI - trade stocks, manage portfolio, access market data, and analytics through AI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+keywords = ["mcp", "angel-one", "angelone", "smartapi", "trading", "stocks", "ai", "model-context-protocol", "indian-markets"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "smartapi-python>=1.5.0",
+    "mcp[cli]>=1.0.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "pyotp>=2.9.0",
+    "logzero>=1.7.0",
+    "websocket-client>=1.6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/koustubhavachat/angel-one-mcp"
+Repository = "https://github.com/koustubhavachat/angel-one-mcp"
+Issues = "https://github.com/koustubhavachat/angel-one-mcp/issues"
+
+[project.scripts]
+angel-one-mcp = "angel_one_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/angel_one_mcp"]
